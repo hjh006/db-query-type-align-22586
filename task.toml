@@ -1,0 +1,36 @@
+version = "1.0"
+
+[metadata]
+id = "db-query-type-align-22586"
+order_id = 22586
+title = "Vectorized Database Query Execution Engine: Type Alignment, 3VL/NULL Equivalence, Duplicate Counting, Cross-Batch & Reopen"
+domain = "database-kernel"
+category = "feature-implementation"
+difficulty = "expert"
+language = "python"
+python_min = "3.9"
+stdlib_only = true
+tags = [
+  "database-kernel",
+  "vectorized-execution",
+  "type-coercion-lattice",
+  "sql-3vl",
+  "null-equivalence",
+  "multiset-operators",
+  "operator-reopen",
+]
+
+[verifier]
+timeout_sec = 120.0
+command = "bash tests/test.sh"
+
+[agent]
+timeout_sec = 900.0
+
+[environment]
+dockerfile = "environment/Dockerfile"
+workdir = "/workspace"
+build_timeout_sec = 180.0
+cpus = 2
+memory_mb = 2048
+storage_mb = 2048

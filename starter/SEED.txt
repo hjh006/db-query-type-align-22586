@@ -1,0 +1,8 @@
+benchmark_id=db-query-type-align-22586
+order_id=22586
+seed=202622586
+domain=database-kernel
+category=feature-implementation
+difficulty=expert
+python_min=3.9
+stdlib_only=true

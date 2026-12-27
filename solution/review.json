@@ -1,0 +1,32 @@
+{
+  "benchmark_id": "db-query-type-align-22586",
+  "order_id": 22586,
+  "track": "database-kernel",
+  "category": "feature-implementation",
+  "difficulty": "expert",
+  "python_min": "3.9",
+  "stdlib_only": true,
+  "oracle_independent": true,
+  "oracle_arithmetic": "fractions.Fraction exact rational declarative row-at-a-time evaluator",
+  "cases": {
+    "total": 44,
+    "core": 16,
+    "edge": 20,
+    "legacy": 8
+  },
+  "verification": {
+    "starter_base_tests": "8/8 PASS",
+    "starter_hidden": "6/44 (core 0/16, edge 0/20, legacy 6/8)",
+    "solution_base_tests": "8/8 PASS",
+    "solution_unit_tests": "18/18 PASS",
+    "solution_hidden": "44/44 PASS (score=1.0000, blockers=0)",
+    "mutant_id": "mutant_partial_reopen_skip_reset",
+    "mutant_caught": true
+  },
+  "provenance": {
+    "synthetic_original": true,
+    "third_party_code": false,
+    "pii_or_production_data": false,
+    "license": "MIT + explicit AI training/evaluation/derivative grant (no competitor restrictions)"
+  }
+}

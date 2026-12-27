@@ -1,0 +1,27 @@
+Candidate: /Users/simon/.gemini/antigravity/scratch/clawhunt-b6/db-query-type-align-22586/trial | base=PASS | hidden=28/44 | score=0.6088 | blockers=11
+  FAIL core_07_filter_is_distinct_from_and_null_ops: Output is not strict JSON-serializable: Out of range float values are not JSON compliant
+  FAIL core_08_distinct_multi_col_null_and_decimal_keys: Row multiset mismatch:
+  expected=[[None, None, None], [None, 'a', '1'], [1, None, '0'], [None, None, '1']]
+  actual=[[None, None, None], [None, 'a', '1.0'], [1, None, '0'], [None, None, '1.000']]
+  FAIL core_10_intersect_all_exact_min_multiplicity: Row multiset mismatch:
+  expected=[['1', '10'], ['1', '10'], [None, None], [None, None], ['3', '0']]
+  actual=[['1', '10.0'], ['1', '10.00'], [None, None], [None, None], ['3', '0']]
+  FAIL core_11_except_all_exact_subtraction: Row multiset mismatch:
+  expected=[['1', 'x'], ['1', 'x'], [None, None], [None, None], ['5', 'z']]
+  actual=[['1.000', 'x'], ['1', 'x'], [None, None], [None, None], ['5', 'z']]
+  FAIL core_13_groupby_decimal_count_distinct_and_exact_sum: Row multiset mismatch:
+  expected=[['a', 6, 5, 2, '3'], ['b', 3, 3, 2, '20000000000000000.04']]
+  actual=[['a', 6, 5, 2, '3.000'], ['b', 3, 3, 2, '20000000000000000.040']]
+  FAIL core_14_batch_size_invariance_deep_pipeline: Run 0 (full): expected eof=True, got None
+  FAIL core_15_reopen_full_consume_same_and_new_tables: Run 0 (full): expected eof=True, got None
+  FAIL core_16_reopen_partial_early_close_mid_stream: Run 1 (full): expected eof=True, got None
+  FAIL edge_02_bool_rejected_in_int64_column: Error code mismatch: expected 'INVALID_VALUE_TYPE', got 'TYPE_MISMATCH'
+  FAIL edge_07_float64_neg_zero_nan_inf_filter_and_groupby: Output is not strict JSON-serializable: Out of range float values are not JSON compliant
+  FAIL edge_09_decimal_scientific_notation_and_neg_zero: Row multiset mismatch:
+  expected=[['100'], ['0.000001'], ['0'], ['1000']]
+  actual=[['100'], ['0.000001'], ['0'], ['1000.0']]
+  FAIL edge_10_empty_left_right_and_both_set_ops: Run 0 (full): expected eof=True, got None
+  FAIL edge_18_reopen_intersect_all_partial_mid_stream: Run 1 (full): expected eof=True, got None
+  FAIL edge_19_reopen_distinct_partial_with_overlapping_dataset: Run 1 (full): expected eof=True, got None
+  FAIL edge_20_prime_batch_size_no_tail_drop_and_eof_idempotent: Run 0 (full): expected eof=True, got None
+  FAIL legacy_08_end_to_end_analytics_pipeline: Run 1 (full): expected eof=True, got None

@@ -1,0 +1,32 @@
+test_count_distinct_nan_and_neg_zero (test.GroupByTests) ... ok
+test_decimal_and_float64_exact_sum (test.GroupByTests) ... ok
+test_empty_input_global_vs_keyed_groupby (test.GroupByTests) ... ok
+test_group_by_aggregates_and_composite_keys (test.GroupByTests) ... ok
+test_int64_sum_order_independent_overflow (test.GroupByTests) ... ok
+test_sum_rejects_bool_and_varchar_and_handles_null_col (test.GroupByTests) ... ok
+test_error_state_and_recovery_lifecycle (test.LifecycleAndBatchInvarianceTests) ... ok
+test_midstream_reopen_without_close_and_swapped_tables_and_batch_size (test.LifecycleAndBatchInvarianceTests) ... ok
+test_multi_run_api_and_cli_and_nan_json (test.LifecycleAndBatchInvarianceTests) ... ok
+test_nested_pipeline_cross_batch_invariance (test.LifecycleAndBatchInvarianceTests) ... ok
+test_empty_side_set_operators (test.SetAndBagSemanticsTests) ... ok
+test_multiset_composite_keys_with_null_nan_decimal_negzero (test.SetAndBagSemanticsTests) ... ok
+test_filter_cross_type_exact_decimal_and_errors (test.ThreeValuedLogicTests) ... ok
+test_filter_skips_intermediate_empty_batches (test.ThreeValuedLogicTests) ... ok
+test_kleene_truth_tables (test.ThreeValuedLogicTests) ... ok
+test_null_comparisons_and_distinct_from_and_nan (test.ThreeValuedLogicTests) ... ok
+test_decimal_nonzero_digits_not_silently_rounded (test.TypeAlignmentTests) ... ok
+test_decimal_scale_alignment_and_negative_zero_and_high_precision (test.TypeAlignmentTests) ... ok
+test_float64_promotion_neg_zero_and_nan (test.TypeAlignmentTests) ... ok
+test_incompatible_types_and_arity_mismatch_even_on_empty_inputs (test.TypeAlignmentTests) ... ok
+test_int64_decimal_exact_precision_2p53 (test.TypeAlignmentTests) ... ok
+test_null_column_resolution_lattice (test.TypeAlignmentTests) ... ok
+test_python_bool_int_trap_and_int64_bounds (test.TypeAlignmentTests) ... ok
+test_groupby_alias_variants_and_space_sql_filter_ops (test.ValidationAndMiscEdgeCaseTests) ... ok
+test_invalid_plans_and_schemas (test.ValidationAndMiscEdgeCaseTests) ... ok
+test_project_duplicate_columns_and_groupby_distinct_keys_only (test.ValidationAndMiscEdgeCaseTests) ... ok
+test_reopen_without_context_raises (test.ValidationAndMiscEdgeCaseTests) ... ok
+
+----------------------------------------------------------------------
+Ran 27 tests in 0.079s
+
+OK

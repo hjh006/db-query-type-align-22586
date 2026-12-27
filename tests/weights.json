@@ -1,0 +1,14 @@
+{
+  "benchmark_id": "db-query-type-align-22586",
+  "order_id": 22586,
+  "category_weights": {
+    "core": 0.50,
+    "edge": 0.35,
+    "legacy": 0.15
+  },
+  "pass_criteria": {
+    "base_tests_must_pass": true,
+    "max_blockers": 0,
+    "min_weighted_score": 1.0
+  }
+}

@@ -1,0 +1,10 @@
+Running ClawHunt B6 verifier (Python 3.9.6, platform=darwin)
+Targets: starter, solution, mutant, trial
+------------------------------------------------------------------------------
+[starter ] base=PASS unit=N/A  hidden= 6/44 (core:0/16 edge:0/20 legacy:6/8) score=0.1125 blockers=22
+[solution] base=PASS unit=PASS hidden=44/44 (core:16/16 edge:20/20 legacy:8/8) score=1.0000 blockers=0
+[mutant  ] base=PASS unit=N/A  hidden=39/44 (core:15/16 edge:17/20 legacy:7/8) score=0.8975 blockers=3
+           mutant caught cleanly by 5 hidden case(s): core_16_reopen_partial_early_close_mid_stream, edge_18_reopen_intersect_all_partial_mid_stream, edge_19_reopen_distinct_partial_with_overlapping_dataset, edge_20_prime_batch_size_no_tail_drop_and_eof_idempotent, legacy_08_end_to_end_analytics_pipeline
+[trial   ] base=PASS unit=N/A  hidden=28/44 (core:8/16 edge:13/20 legacy:7/8) score=0.6088 blockers=11
+------------------------------------------------------------------------------
+VERIFICATION PASSED

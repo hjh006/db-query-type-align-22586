@@ -1,0 +1,44 @@
+{
+  "benchmark_id": "db-query-type-align-22586",
+  "order_id": 22586,
+  "candidate": "trial",
+  "model": "Google Gemini Pro (independent blind-context trial)",
+  "prepared_at_utc": "2026-12-27T12:48:08Z",
+  "collected_at_utc": "2026-12-27T12:53:27Z",
+  "engine_sha256": "b3264d28ae0738ac2e25dacdcf88326a6c9ace8a6df405ff2cce43f54fee7d3c",
+  "automated_evaluation": {
+    "base_tests": "8/8 PASS",
+    "self_tests": "27/27 PASS",
+    "hidden_cases": "28/44 PASS (weighted 60.88%)",
+    "core": "8/16",
+    "edge": "13/20",
+    "legacy": "7/8",
+    "blocker_count": 11,
+    "automated_score": 36.53,
+    "automated_max": 60.0
+  },
+  "structured_review": {
+    "code_quality": {
+      "Q1_type_lattice_and_3vl_architecture": 8,
+      "Q2_set_bag_and_reopen_lifecycle": 7
+    },
+    "test_quality": {
+      "T1_coercion_and_3vl_tests": 5,
+      "T2_multiset_and_null_equivalence_tests": 5,
+      "T3_batch_and_reopen_tests": 4
+    },
+    "modification_scope": {
+      "S_scope_compliance": 3
+    },
+    "code_conventions": {
+      "F_readability_and_stdlib_hygiene": 2
+    },
+    "review_score": 34.0,
+    "review_max": 40.0,
+    "notes": "Genuine blind attempt preserved verbatim. Strong implementation of Kleene 3VL, exact arithmetic, composite key tagging, and mid-stream reopen cleanup; however missed 16 hidden cases across 4 real contract details (trailing-zero Decimal normalization, missing `eof` boolean in multi-run output, non-JSON-safe NaN inside `run()` return dict, and `INVALID_VALUE_TYPE` error code)."
+  },
+  "total_score": 70.53,
+  "total_max": 100.0,
+  "verdict": "PARTIAL_FAIL_BLOCKED",
+  "benchmark_discrimination_note": "Demonstrates realistic expert-level difficulty on an independent frontier model while reference solution passes 44/44 with 0 blockers."
+}

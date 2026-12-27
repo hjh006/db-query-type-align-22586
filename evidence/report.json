@@ -1,0 +1,1071 @@
+{
+  "python": "3.9.6",
+  "platform": "darwin",
+  "starter": {
+    "candidate": "/Users/simon/.gemini/antigravity/scratch/clawhunt-b6/db-query-type-align-22586/starter",
+    "cases_passed": 6,
+    "cases_total": 44,
+    "categories": {
+      "core": {
+        "passed": 0,
+        "total": 16
+      },
+      "edge": {
+        "passed": 0,
+        "total": 20
+      },
+      "legacy": {
+        "passed": 6,
+        "total": 8
+      }
+    },
+    "weighted_score": 0.1125,
+    "blockers": [
+      "core_01_int64_decimal_union_exact",
+      "core_04_type_error_bool_int64",
+      "core_05_type_error_varchar_int64",
+      "core_06_filter_3vl_truth_tables",
+      "core_07_filter_is_distinct_from_and_null_ops",
+      "core_08_distinct_multi_col_null_and_decimal_keys",
+      "core_10_intersect_all_exact_min_multiplicity",
+      "core_11_except_all_exact_subtraction",
+      "core_12_groupby_multi_col_null_and_aggs",
+      "core_14_batch_size_invariance_deep_pipeline",
+      "core_15_reopen_full_consume_same_and_new_tables",
+      "core_16_reopen_partial_early_close_mid_stream",
+      "edge_01_bool_vs_int64_non_aliasing",
+      "edge_02_bool_rejected_in_int64_column",
+      "edge_04_int64_scan_overflow_error",
+      "edge_05_int64_sum_overflow_error",
+      "edge_07_float64_neg_zero_nan_inf_filter_and_groupby",
+      "edge_14_arity_mismatch_type_alignment_error",
+      "edge_15_invalid_sum_on_bool_or_varchar",
+      "edge_16_filter_incompatible_types_eager_on_empty_table",
+      "edge_18_reopen_intersect_all_partial_mid_stream",
+      "edge_19_reopen_distinct_partial_with_overlapping_dataset"
+    ],
+    "blocker_count": 22,
+    "base_tests": {
+      "file": "/Users/simon/.gemini/antigravity/scratch/clawhunt-b6/db-query-type-align-22586/starter/test_base.py",
+      "passed": true,
+      "returncode": 0,
+      "stdout": "",
+      "stderr": "test_01_scan_basic_homogeneous (__main__.BaseEngineTests) ... ok\ntest_02_scan_multi_batch_chunking (__main__.BaseEngineTests) ... ok\ntest_03_project_reorder_and_alias (__main__.BaseEngineTests) ... ok\ntest_04_filter_simple_non_null (__main__.BaseEngineTests) ... ok\ntest_05_filter_compound_non_null_logic (__main__.BaseEngineTests) ... ok\ntest_06_distinct_homogeneous_single_batch (__main__.BaseEngineTests) ... ok\ntest_07_union_all_homogeneous_same_schema (__main__.BaseEngineTests) ... ok\ntest_08_cli_sample_json (__main__.BaseEngineTests) ... ok\n\n----------------------------------------------------------------------\nRan 8 tests in 0.025s\n\nOK\n"
+    },
+    "candidate_tests": null,
+    "results": [
+      {
+        "id": "core_01_int64_decimal_union_exact",
+        "category": "core",
+        "blocking": true,
+        "passed": false,
+        "reason": "Unhandled NotImplementedError: Starter UnionOperator only supports all=True"
+      },
+      {
+        "id": "core_02_int64_decimal_float64_chain",
+        "category": "core",
+        "blocking": false,
+        "passed": false,
+        "reason": "Unhandled NotImplementedError: Starter UnionOperator only supports all=True"
+      },
+      {
+        "id": "core_03_null_column_peer_and_unknown_resolution",
+        "category": "core",
+        "blocking": false,
+        "passed": false,
+        "reason": "Unhandled NotImplementedError: Starter UnionOperator only supports all=True"
+      },
+      {
+        "id": "core_04_type_error_bool_int64",
+        "category": "core",
+        "blocking": true,
+        "passed": false,
+        "reason": "Unhandled NotImplementedError: Starter UnionOperator does not implement mixed-type alignment"
+      },
+      {
+        "id": "core_05_type_error_varchar_int64",
+        "category": "core",
+        "blocking": true,
+        "passed": false,
+        "reason": "Unhandled NotImplementedError: IntersectOperator not implemented in starter"
+      },
+      {
+        "id": "core_06_filter_3vl_truth_tables",
+        "category": "core",
+        "blocking": true,
+        "passed": false,
+        "reason": "Unhandled TypeError: '<' not supported between instances of 'NoneType' and 'NoneType'"
+      },
+      {
+        "id": "core_07_filter_is_distinct_from_and_null_ops",
+        "category": "core",
+        "blocking": true,
+        "passed": false,
+        "reason": "Unhandled NotImplementedError: Starter FilterOperator does not implement op='IS_NOT_DISTINCT_FROM'"
+      },
+      {
+        "id": "core_08_distinct_multi_col_null_and_decimal_keys",
+        "category": "core",
+        "blocking": true,
+        "passed": false,
+        "reason": "Row multiset mismatch:\n  expected=[[None, None, None], [None, 'a', '1'], [1, None, '0'], [None, None, '1']]\n  actual=[[None, None, None], [None, 'a', '1.0'], [None, 'a', '1.00'], [1, None, '0.00'], [1, None, '-0.0'], [None, None, '1.000'], [None, None, '1']]"
+      },
+      {
+        "id": "core_09_union_distinct_multi_batch_mixed_types",
+        "category": "core",
+        "blocking": false,
+        "passed": false,
+        "reason": "Unhandled NotImplementedError: Starter UnionOperator only supports all=True"
+      },
+      {
+        "id": "core_10_intersect_all_exact_min_multiplicity",
+        "category": "core",
+        "blocking": true,
+        "passed": false,
+        "reason": "Unhandled NotImplementedError: IntersectOperator not implemented in starter"
+      },
+      {
+        "id": "core_11_except_all_exact_subtraction",
+        "category": "core",
+        "blocking": true,
+        "passed": false,
+        "reason": "Unhandled NotImplementedError: ExceptOperator not implemented in starter"
+      },
+      {
+        "id": "core_12_groupby_multi_col_null_and_aggs",
+        "category": "core",
+        "blocking": true,
+        "passed": false,
+        "reason": "Unhandled NotImplementedError: GroupByOperator not implemented in starter"
+      },
+      {
+        "id": "core_13_groupby_decimal_count_distinct_and_exact_sum",
+        "category": "core",
+        "blocking": false,
+        "passed": false,
+        "reason": "Unhandled NotImplementedError: GroupByOperator not implemented in starter"
+      },
+      {
+        "id": "core_14_batch_size_invariance_deep_pipeline",
+        "category": "core",
+        "blocking": true,
+        "passed": false,
+        "reason": "Unhandled NotImplementedError: Multi-run reopen lifecycle not implemented in starter"
+      },
+      {
+        "id": "core_15_reopen_full_consume_same_and_new_tables",
+        "category": "core",
+        "blocking": true,
+        "passed": false,
+        "reason": "Unhandled NotImplementedError: Multi-run reopen lifecycle not implemented in starter"
+      },
+      {
+        "id": "core_16_reopen_partial_early_close_mid_stream",
+        "category": "core",
+        "blocking": true,
+        "passed": false,
+        "reason": "Unhandled NotImplementedError: Multi-run reopen lifecycle not implemented in starter"
+      },
+      {
+        "id": "edge_01_bool_vs_int64_non_aliasing",
+        "category": "edge",
+        "blocking": true,
+        "passed": false,
+        "reason": "Unhandled NotImplementedError: IntersectOperator not implemented in starter"
+      },
+      {
+        "id": "edge_02_bool_rejected_in_int64_column",
+        "category": "edge",
+        "blocking": true,
+        "passed": false,
+        "reason": "Status mismatch: expected 'error', got 'ok' (None)"
+      },
+      {
+        "id": "edge_03_int64_min_max_exact_boundaries",
+        "category": "edge",
+        "blocking": false,
+        "passed": false,
+        "reason": "Unhandled NotImplementedError: Starter UnionOperator only supports all=True"
+      },
+      {
+        "id": "edge_04_int64_scan_overflow_error",
+        "category": "edge",
+        "blocking": true,
+        "passed": false,
+        "reason": "Status mismatch: expected 'error', got 'ok' (None)"
+      },
+      {
+        "id": "edge_05_int64_sum_overflow_error",
+        "category": "edge",
+        "blocking": true,
+        "passed": false,
+        "reason": "Unhandled NotImplementedError: GroupByOperator not implemented in starter"
+      },
+      {
+        "id": "edge_06_int64_sum_cancellation_no_spurious_overflow",
+        "category": "edge",
+        "blocking": false,
+        "passed": false,
+        "reason": "Unhandled NotImplementedError: GroupByOperator not implemented in starter"
+      },
+      {
+        "id": "edge_07_float64_neg_zero_nan_inf_filter_and_groupby",
+        "category": "edge",
+        "blocking": true,
+        "passed": false,
+        "reason": "Unhandled NotImplementedError: GroupByOperator not implemented in starter"
+      },
+      {
+        "id": "edge_08_decimal_scale_unification_multi_level",
+        "category": "edge",
+        "blocking": false,
+        "passed": false,
+        "reason": "Unhandled NotImplementedError: Starter UnionOperator only supports all=True"
+      },
+      {
+        "id": "edge_09_decimal_scientific_notation_and_neg_zero",
+        "category": "edge",
+        "blocking": false,
+        "passed": false,
+        "reason": "Row multiset mismatch:\n  expected=[['100'], ['0.000001'], ['0'], ['1000']]\n  actual=[['100'], ['100.00'], ['1e-6'], ['0.0000010'], ['-0.00'], ['0.000'], ['1000.0']]"
+      },
+      {
+        "id": "edge_10_empty_left_right_and_both_set_ops",
+        "category": "edge",
+        "blocking": false,
+        "passed": false,
+        "reason": "Unhandled NotImplementedError: Multi-run reopen lifecycle not implemented in starter"
+      },
+      {
+        "id": "edge_11_groupby_empty_input_global_scalar",
+        "category": "edge",
+        "blocking": false,
+        "passed": false,
+        "reason": "Unhandled NotImplementedError: GroupByOperator not implemented in starter"
+      },
+      {
+        "id": "edge_12_groupby_empty_input_keyed",
+        "category": "edge",
+        "blocking": false,
+        "passed": false,
+        "reason": "Unhandled NotImplementedError: GroupByOperator not implemented in starter"
+      },
+      {
+        "id": "edge_13_all_null_unknown_columns_set_and_groupby",
+        "category": "edge",
+        "blocking": false,
+        "passed": false,
+        "reason": "Unhandled NotImplementedError: GroupByOperator not implemented in starter"
+      },
+      {
+        "id": "edge_14_arity_mismatch_type_alignment_error",
+        "category": "edge",
+        "blocking": true,
+        "passed": false,
+        "reason": "Unhandled NotImplementedError: ExceptOperator not implemented in starter"
+      },
+      {
+        "id": "edge_15_invalid_sum_on_bool_or_varchar",
+        "category": "edge",
+        "blocking": true,
+        "passed": false,
+        "reason": "Unhandled NotImplementedError: GroupByOperator not implemented in starter"
+      },
+      {
+        "id": "edge_16_filter_incompatible_types_eager_on_empty_table",
+        "category": "edge",
+        "blocking": true,
+        "passed": false,
+        "reason": "Status mismatch: expected 'error', got 'ok' (None)"
+      },
+      {
+        "id": "edge_17_cross_batch_empty_intermediate_filtered_batches",
+        "category": "edge",
+        "blocking": false,
+        "passed": false,
+        "reason": "Unhandled TypeError: '<' not supported between instances of 'NoneType' and 'int'"
+      },
+      {
+        "id": "edge_18_reopen_intersect_all_partial_mid_stream",
+        "category": "edge",
+        "blocking": true,
+        "passed": false,
+        "reason": "Unhandled NotImplementedError: Multi-run reopen lifecycle not implemented in starter"
+      },
+      {
+        "id": "edge_19_reopen_distinct_partial_with_overlapping_dataset",
+        "category": "edge",
+        "blocking": true,
+        "passed": false,
+        "reason": "Unhandled NotImplementedError: Multi-run reopen lifecycle not implemented in starter"
+      },
+      {
+        "id": "edge_20_prime_batch_size_no_tail_drop_and_eof_idempotent",
+        "category": "edge",
+        "blocking": false,
+        "passed": false,
+        "reason": "Unhandled NotImplementedError: Multi-run reopen lifecycle not implemented in starter"
+      },
+      {
+        "id": "legacy_01_basic_scan_single_batch",
+        "category": "legacy",
+        "blocking": false,
+        "passed": true,
+        "reason": "ok"
+      },
+      {
+        "id": "legacy_02_scan_multi_batch_chunking",
+        "category": "legacy",
+        "blocking": false,
+        "passed": true,
+        "reason": "ok"
+      },
+      {
+        "id": "legacy_03_project_reorder_and_alias",
+        "category": "legacy",
+        "blocking": false,
+        "passed": true,
+        "reason": "ok"
+      },
+      {
+        "id": "legacy_04_filter_compound_non_null",
+        "category": "legacy",
+        "blocking": false,
+        "passed": true,
+        "reason": "ok"
+      },
+      {
+        "id": "legacy_05_distinct_homogeneous_basic",
+        "category": "legacy",
+        "blocking": false,
+        "passed": true,
+        "reason": "ok"
+      },
+      {
+        "id": "legacy_06_union_all_homogeneous_basic",
+        "category": "legacy",
+        "blocking": false,
+        "passed": true,
+        "reason": "ok"
+      },
+      {
+        "id": "legacy_07_filter_int64_vs_decimal_literal",
+        "category": "legacy",
+        "blocking": false,
+        "passed": false,
+        "reason": "Unhandled TypeError: '<' not supported between instances of 'int' and 'str'"
+      },
+      {
+        "id": "legacy_08_end_to_end_analytics_pipeline",
+        "category": "legacy",
+        "blocking": false,
+        "passed": false,
+        "reason": "Unhandled NotImplementedError: Multi-run reopen lifecycle not implemented in starter"
+      }
+    ]
+  },
+  "solution": {
+    "candidate": "/Users/simon/.gemini/antigravity/scratch/clawhunt-b6/db-query-type-align-22586/solution",
+    "cases_passed": 44,
+    "cases_total": 44,
+    "categories": {
+      "core": {
+        "passed": 16,
+        "total": 16
+      },
+      "edge": {
+        "passed": 20,
+        "total": 20
+      },
+      "legacy": {
+        "passed": 8,
+        "total": 8
+      }
+    },
+    "weighted_score": 1.0,
+    "blockers": [],
+    "blocker_count": 0,
+    "base_tests": {
+      "file": "/Users/simon/.gemini/antigravity/scratch/clawhunt-b6/db-query-type-align-22586/starter/test_base.py",
+      "passed": true,
+      "returncode": 0,
+      "stdout": "",
+      "stderr": "test_01_scan_basic_homogeneous (__main__.BaseEngineTests) ... ok\ntest_02_scan_multi_batch_chunking (__main__.BaseEngineTests) ... ok\ntest_03_project_reorder_and_alias (__main__.BaseEngineTests) ... ok\ntest_04_filter_simple_non_null (__main__.BaseEngineTests) ... ok\ntest_05_filter_compound_non_null_logic (__main__.BaseEngineTests) ... ok\ntest_06_distinct_homogeneous_single_batch (__main__.BaseEngineTests) ... ok\ntest_07_union_all_homogeneous_same_schema (__main__.BaseEngineTests) ... ok\ntest_08_cli_sample_json (__main__.BaseEngineTests) ... ok\n\n----------------------------------------------------------------------\nRan 8 tests in 0.036s\n\nOK\n"
+    },
+    "candidate_tests": {
+      "file": "/Users/simon/.gemini/antigravity/scratch/clawhunt-b6/db-query-type-align-22586/solution/test.py",
+      "passed": true,
+      "returncode": 0,
+      "stdout": "",
+      "stderr": "test_01_int64_decimal_exact_coercion_no_float_loss (__main__.SolutionEngineTests) ... ok\ntest_02_float64_promotion_neg_zero_and_nan (__main__.SolutionEngineTests) ... ok\ntest_03_null_column_peer_and_unknown_resolution (__main__.SolutionEngineTests) ... ok\ntest_04_incompatible_type_errors (__main__.SolutionEngineTests) ... ok\ntest_05_int64_overflow_scan_and_sum (__main__.SolutionEngineTests) ... ok\ntest_06_bool_rejected_in_int64_column_and_non_aliasing (__main__.SolutionEngineTests) ... ok\ntest_07_filter_3vl_semantics (__main__.SolutionEngineTests) ... ok\ntest_08_filter_is_distinct_and_not_distinct_from (__main__.SolutionEngineTests) ... ok\ntest_09_decimal_equivalence_1_0_vs_1_00 (__main__.SolutionEngineTests) ... ok\ntest_10_intersect_and_intersect_all_multiplicity (__main__.SolutionEngineTests) ... ok\ntest_11_except_and_except_all_multiplicity (__main__.SolutionEngineTests) ... ok\ntest_12_groupby_multi_col_null_and_exact_decimal (__main__.SolutionEngineTests) ... ok\ntest_13_groupby_empty_global_vs_keyed (__main__.SolutionEngineTests) ... ok\ntest_14_batch_size_invariance (__main__.SolutionEngineTests) ... ok\ntest_15_partial_consume_reopen_groupby_and_distinct_direct_api (__main__.SolutionEngineTests) ... ok\ntest_16_partial_consume_reopen_intersect_all_and_except_all (__main__.SolutionEngineTests) ... ok\ntest_17_reopen_with_new_tables_no_distinct_residue (__main__.SolutionEngineTests) ... ok\ntest_18_direct_exception_classes_and_cli_roundtrip (__main__.SolutionEngineTests) ... ok\n\n----------------------------------------------------------------------\nRan 18 tests in 0.034s\n\nOK\n"
+    },
+    "results": [
+      {
+        "id": "core_01_int64_decimal_union_exact",
+        "category": "core",
+        "blocking": true,
+        "passed": true,
+        "reason": "ok"
+      },
+      {
+        "id": "core_02_int64_decimal_float64_chain",
+        "category": "core",
+        "blocking": false,
+        "passed": true,
+        "reason": "ok"
+      },
+      {
+        "id": "core_03_null_column_peer_and_unknown_resolution",
+        "category": "core",
+        "blocking": false,
+        "passed": true,
+        "reason": "ok"
+      },
+      {
+        "id": "core_04_type_error_bool_int64",
+        "category": "core",
+        "blocking": true,
+        "passed": true,
+        "reason": "ok"
+      },
+      {
+        "id": "core_05_type_error_varchar_int64",
+        "category": "core",
+        "blocking": true,
+        "passed": true,
+        "reason": "ok"
+      },
+      {
+        "id": "core_06_filter_3vl_truth_tables",
+        "category": "core",
+        "blocking": true,
+        "passed": true,
+        "reason": "ok"
+      },
+      {
+        "id": "core_07_filter_is_distinct_from_and_null_ops",
+        "category": "core",
+        "blocking": true,
+        "passed": true,
+        "reason": "ok"
+      },
+      {
+        "id": "core_08_distinct_multi_col_null_and_decimal_keys",
+        "category": "core",
+        "blocking": true,
+        "passed": true,
+        "reason": "ok"
+      },
+      {
+        "id": "core_09_union_distinct_multi_batch_mixed_types",
+        "category": "core",
+        "blocking": false,
+        "passed": true,
+        "reason": "ok"
+      },
+      {
+        "id": "core_10_intersect_all_exact_min_multiplicity",
+        "category": "core",
+        "blocking": true,
+        "passed": true,
+        "reason": "ok"
+      },
+      {
+        "id": "core_11_except_all_exact_subtraction",
+        "category": "core",
+        "blocking": true,
+        "passed": true,
+        "reason": "ok"
+      },
+      {
+        "id": "core_12_groupby_multi_col_null_and_aggs",
+        "category": "core",
+        "blocking": true,
+        "passed": true,
+        "reason": "ok"
+      },
+      {
+        "id": "core_13_groupby_decimal_count_distinct_and_exact_sum",
+        "category": "core",
+        "blocking": false,
+        "passed": true,
+        "reason": "ok"
+      },
+      {
+        "id": "core_14_batch_size_invariance_deep_pipeline",
+        "category": "core",
+        "blocking": true,
+        "passed": true,
+        "reason": "ok"
+      },
+      {
+        "id": "core_15_reopen_full_consume_same_and_new_tables",
+        "category": "core",
+        "blocking": true,
+        "passed": true,
+        "reason": "ok"
+      },
+      {
+        "id": "core_16_reopen_partial_early_close_mid_stream",
+        "category": "core",
+        "blocking": true,
+        "passed": true,
+        "reason": "ok"
+      },
+      {
+        "id": "edge_01_bool_vs_int64_non_aliasing",
+        "category": "edge",
+        "blocking": true,
+        "passed": true,
+        "reason": "ok"
+      },
+      {
+        "id": "edge_02_bool_rejected_in_int64_column",
+        "category": "edge",
+        "blocking": true,
+        "passed": true,
+        "reason": "ok"
+      },
+      {
+        "id": "edge_03_int64_min_max_exact_boundaries",
+        "category": "edge",
+        "blocking": false,
+        "passed": true,
+        "reason": "ok"
+      },
+      {
+        "id": "edge_04_int64_scan_overflow_error",
+        "category": "edge",
+        "blocking": true,
+        "passed": true,
+        "reason": "ok"
+      },
+      {
+        "id": "edge_05_int64_sum_overflow_error",
+        "category": "edge",
+        "blocking": true,
+        "passed": true,
+        "reason": "ok"
+      },
+      {
+        "id": "edge_06_int64_sum_cancellation_no_spurious_overflow",
+        "category": "edge",
+        "blocking": false,
+        "passed": true,
+        "reason": "ok"
+      },
+      {
+        "id": "edge_07_float64_neg_zero_nan_inf_filter_and_groupby",
+        "category": "edge",
+        "blocking": true,
+        "passed": true,
+        "reason": "ok"
+      },
+      {
+        "id": "edge_08_decimal_scale_unification_multi_level",
+        "category": "edge",
+        "blocking": false,
+        "passed": true,
+        "reason": "ok"
+      },
+      {
+        "id": "edge_09_decimal_scientific_notation_and_neg_zero",
+        "category": "edge",
+        "blocking": false,
+        "passed": true,
+        "reason": "ok"
+      },
+      {
+        "id": "edge_10_empty_left_right_and_both_set_ops",
+        "category": "edge",
+        "blocking": false,
+        "passed": true,
+        "reason": "ok"
+      },
+      {
+        "id": "edge_11_groupby_empty_input_global_scalar",
+        "category": "edge",
+        "blocking": false,
+        "passed": true,
+        "reason": "ok"
+      },
+      {
+        "id": "edge_12_groupby_empty_input_keyed",
+        "category": "edge",
+        "blocking": false,
+        "passed": true,
+        "reason": "ok"
+      },
+      {
+        "id": "edge_13_all_null_unknown_columns_set_and_groupby",
+        "category": "edge",
+        "blocking": false,
+        "passed": true,
+        "reason": "ok"
+      },
+      {
+        "id": "edge_14_arity_mismatch_type_alignment_error",
+        "category": "edge",
+        "blocking": true,
+        "passed": true,
+        "reason": "ok"
+      },
+      {
+        "id": "edge_15_invalid_sum_on_bool_or_varchar",
+        "category": "edge",
+        "blocking": true,
+        "passed": true,
+        "reason": "ok"
+      },
+      {
+        "id": "edge_16_filter_incompatible_types_eager_on_empty_table",
+        "category": "edge",
+        "blocking": true,
+        "passed": true,
+        "reason": "ok"
+      },
+      {
+        "id": "edge_17_cross_batch_empty_intermediate_filtered_batches",
+        "category": "edge",
+        "blocking": false,
+        "passed": true,
+        "reason": "ok"
+      },
+      {
+        "id": "edge_18_reopen_intersect_all_partial_mid_stream",
+        "category": "edge",
+        "blocking": true,
+        "passed": true,
+        "reason": "ok"
+      },
+      {
+        "id": "edge_19_reopen_distinct_partial_with_overlapping_dataset",
+        "category": "edge",
+        "blocking": true,
+        "passed": true,
+        "reason": "ok"
+      },
+      {
+        "id": "edge_20_prime_batch_size_no_tail_drop_and_eof_idempotent",
+        "category": "edge",
+        "blocking": false,
+        "passed": true,
+        "reason": "ok"
+      },
+      {
+        "id": "legacy_01_basic_scan_single_batch",
+        "category": "legacy",
+        "blocking": false,
+        "passed": true,
+        "reason": "ok"
+      },
+      {
+        "id": "legacy_02_scan_multi_batch_chunking",
+        "category": "legacy",
+        "blocking": false,
+        "passed": true,
+        "reason": "ok"
+      },
+      {
+        "id": "legacy_03_project_reorder_and_alias",
+        "category": "legacy",
+        "blocking": false,
+        "passed": true,
+        "reason": "ok"
+      },
+      {
+        "id": "legacy_04_filter_compound_non_null",
+        "category": "legacy",
+        "blocking": false,
+        "passed": true,
+        "reason": "ok"
+      },
+      {
+        "id": "legacy_05_distinct_homogeneous_basic",
+        "category": "legacy",
+        "blocking": false,
+        "passed": true,
+        "reason": "ok"
+      },
+      {
+        "id": "legacy_06_union_all_homogeneous_basic",
+        "category": "legacy",
+        "blocking": false,
+        "passed": true,
+        "reason": "ok"
+      },
+      {
+        "id": "legacy_07_filter_int64_vs_decimal_literal",
+        "category": "legacy",
+        "blocking": false,
+        "passed": true,
+        "reason": "ok"
+      },
+      {
+        "id": "legacy_08_end_to_end_analytics_pipeline",
+        "category": "legacy",
+        "blocking": false,
+        "passed": true,
+        "reason": "ok"
+      }
+    ]
+  },
+  "trial": {
+    "candidate": "/Users/simon/.gemini/antigravity/scratch/clawhunt-b6/db-query-type-align-22586/trial",
+    "cases_passed": 28,
+    "cases_total": 44,
+    "categories": {
+      "core": {
+        "passed": 8,
+        "total": 16
+      },
+      "edge": {
+        "passed": 13,
+        "total": 20
+      },
+      "legacy": {
+        "passed": 7,
+        "total": 8
+      }
+    },
+    "weighted_score": 0.60875,
+    "blockers": [
+      "core_07_filter_is_distinct_from_and_null_ops",
+      "core_08_distinct_multi_col_null_and_decimal_keys",
+      "core_10_intersect_all_exact_min_multiplicity",
+      "core_11_except_all_exact_subtraction",
+      "core_14_batch_size_invariance_deep_pipeline",
+      "core_15_reopen_full_consume_same_and_new_tables",
+      "core_16_reopen_partial_early_close_mid_stream",
+      "edge_02_bool_rejected_in_int64_column",
+      "edge_07_float64_neg_zero_nan_inf_filter_and_groupby",
+      "edge_18_reopen_intersect_all_partial_mid_stream",
+      "edge_19_reopen_distinct_partial_with_overlapping_dataset"
+    ],
+    "blocker_count": 11,
+    "base_tests": {
+      "file": "/Users/simon/.gemini/antigravity/scratch/clawhunt-b6/db-query-type-align-22586/starter/test_base.py",
+      "passed": true,
+      "returncode": 0,
+      "stdout": "",
+      "stderr": "test_01_scan_basic_homogeneous (__main__.BaseEngineTests) ... ok\ntest_02_scan_multi_batch_chunking (__main__.BaseEngineTests) ... ok\ntest_03_project_reorder_and_alias (__main__.BaseEngineTests) ... ok\ntest_04_filter_simple_non_null (__main__.BaseEngineTests) ... ok\ntest_05_filter_compound_non_null_logic (__main__.BaseEngineTests) ... ok\ntest_06_distinct_homogeneous_single_batch (__main__.BaseEngineTests) ... ok\ntest_07_union_all_homogeneous_same_schema (__main__.BaseEngineTests) ... ok\ntest_08_cli_sample_json (__main__.BaseEngineTests) ... ok\n\n----------------------------------------------------------------------\nRan 8 tests in 0.037s\n\nOK\n"
+    },
+    "candidate_tests": {
+      "file": "/Users/simon/.gemini/antigravity/scratch/clawhunt-b6/db-query-type-align-22586/trial/test.py",
+      "passed": true,
+      "returncode": 0,
+      "stdout": "",
+      "stderr": "test_count_distinct_nan_and_neg_zero (__main__.GroupByTests) ... ok\ntest_decimal_and_float64_exact_sum (__main__.GroupByTests) ... ok\ntest_empty_input_global_vs_keyed_groupby (__main__.GroupByTests) ... ok\ntest_group_by_aggregates_and_composite_keys (__main__.GroupByTests) ... ok\ntest_int64_sum_order_independent_overflow (__main__.GroupByTests) ... ok\ntest_sum_rejects_bool_and_varchar_and_handles_null_col (__main__.GroupByTests) ... ok\ntest_error_state_and_recovery_lifecycle (__main__.LifecycleAndBatchInvarianceTests) ... ok\ntest_midstream_reopen_without_close_and_swapped_tables_and_batch_size (__main__.LifecycleAndBatchInvarianceTests) ... ok\ntest_multi_run_api_and_cli_and_nan_json (__main__.LifecycleAndBatchInvarianceTests) ... ok\ntest_nested_pipeline_cross_batch_invariance (__main__.LifecycleAndBatchInvarianceTests) ... ok\ntest_empty_side_set_operators (__main__.SetAndBagSemanticsTests) ... ok\ntest_multiset_composite_keys_with_null_nan_decimal_negzero (__main__.SetAndBagSemanticsTests) ... ok\ntest_filter_cross_type_exact_decimal_and_errors (__main__.ThreeValuedLogicTests) ... ok\ntest_filter_skips_intermediate_empty_batches (__main__.ThreeValuedLogicTests) ... ok\ntest_kleene_truth_tables (__main__.ThreeValuedLogicTests) ... ok\ntest_null_comparisons_and_distinct_from_and_nan (__main__.ThreeValuedLogicTests) ... ok\ntest_decimal_nonzero_digits_not_silently_rounded (__main__.TypeAlignmentTests) ... ok\ntest_decimal_scale_alignment_and_negative_zero_and_high_precision (__main__.TypeAlignmentTests) ... ok\ntest_float64_promotion_neg_zero_and_nan (__main__.TypeAlignmentTests) ... ok\ntest_incompatible_types_and_arity_mismatch_even_on_empty_inputs (__main__.TypeAlignmentTests) ... ok\ntest_int64_decimal_exact_precision_2p53 (__main__.TypeAlignmentTests) ... ok\ntest_null_column_resolution_lattice (__main__.TypeAlignmentTests) ... ok\ntest_python_bool_int_trap_and_int64_bounds (__main__.TypeAlignmentTests) ... ok\ntest_groupby_alias_variants_and_space_sql_filter_ops (__main__.ValidationAndMiscEdgeCaseTests) ... ok\ntest_invalid_plans_and_schemas (__main__.ValidationAndMiscEdgeCaseTests) ... ok\ntest_project_duplicate_columns_and_groupby_distinct_keys_only (__main__.ValidationAndMiscEdgeCaseTests) ... ok\ntest_reopen_without_context_raises (__main__.ValidationAndMiscEdgeCaseTests) ... ok\n\n----------------------------------------------------------------------\nRan 27 tests in 0.095s\n\nOK\n"
+    },
+    "results": [
+      {
+        "id": "core_01_int64_decimal_union_exact",
+        "category": "core",
+        "blocking": true,
+        "passed": true,
+        "reason": "ok"
+      },
+      {
+        "id": "core_02_int64_decimal_float64_chain",
+        "category": "core",
+        "blocking": false,
+        "passed": true,
+        "reason": "ok"
+      },
+      {
+        "id": "core_03_null_column_peer_and_unknown_resolution",
+        "category": "core",
+        "blocking": false,
+        "passed": true,
+        "reason": "ok"
+      },
+      {
+        "id": "core_04_type_error_bool_int64",
+        "category": "core",
+        "blocking": true,
+        "passed": true,
+        "reason": "ok"
+      },
+      {
+        "id": "core_05_type_error_varchar_int64",
+        "category": "core",
+        "blocking": true,
+        "passed": true,
+        "reason": "ok"
+      },
+      {
+        "id": "core_06_filter_3vl_truth_tables",
+        "category": "core",
+        "blocking": true,
+        "passed": true,
+        "reason": "ok"
+      },
+      {
+        "id": "core_07_filter_is_distinct_from_and_null_ops",
+        "category": "core",
+        "blocking": true,
+        "passed": false,
+        "reason": "Output is not strict JSON-serializable: Out of range float values are not JSON compliant"
+      },
+      {
+        "id": "core_08_distinct_multi_col_null_and_decimal_keys",
+        "category": "core",
+        "blocking": true,
+        "passed": false,
+        "reason": "Row multiset mismatch:\n  expected=[[None, None, None], [None, 'a', '1'], [1, None, '0'], [None, None, '1']]\n  actual=[[None, None, None], [None, 'a', '1.0'], [1, None, '0'], [None, None, '1.000']]"
+      },
+      {
+        "id": "core_09_union_distinct_multi_batch_mixed_types",
+        "category": "core",
+        "blocking": false,
+        "passed": true,
+        "reason": "ok"
+      },
+      {
+        "id": "core_10_intersect_all_exact_min_multiplicity",
+        "category": "core",
+        "blocking": true,
+        "passed": false,
+        "reason": "Row multiset mismatch:\n  expected=[['1', '10'], ['1', '10'], [None, None], [None, None], ['3', '0']]\n  actual=[['1', '10.0'], ['1', '10.00'], [None, None], [None, None], ['3', '0']]"
+      },
+      {
+        "id": "core_11_except_all_exact_subtraction",
+        "category": "core",
+        "blocking": true,
+        "passed": false,
+        "reason": "Row multiset mismatch:\n  expected=[['1', 'x'], ['1', 'x'], [None, None], [None, None], ['5', 'z']]\n  actual=[['1.000', 'x'], ['1', 'x'], [None, None], [None, None], ['5', 'z']]"
+      },
+      {
+        "id": "core_12_groupby_multi_col_null_and_aggs",
+        "category": "core",
+        "blocking": true,
+        "passed": true,
+        "reason": "ok"
+      },
+      {
+        "id": "core_13_groupby_decimal_count_distinct_and_exact_sum",
+        "category": "core",
+        "blocking": false,
+        "passed": false,
+        "reason": "Row multiset mismatch:\n  expected=[['a', 6, 5, 2, '3'], ['b', 3, 3, 2, '20000000000000000.04']]\n  actual=[['a', 6, 5, 2, '3.000'], ['b', 3, 3, 2, '20000000000000000.040']]"
+      },
+      {
+        "id": "core_14_batch_size_invariance_deep_pipeline",
+        "category": "core",
+        "blocking": true,
+        "passed": false,
+        "reason": "Run 0 (full): expected eof=True, got None"
+      },
+      {
+        "id": "core_15_reopen_full_consume_same_and_new_tables",
+        "category": "core",
+        "blocking": true,
+        "passed": false,
+        "reason": "Run 0 (full): expected eof=True, got None"
+      },
+      {
+        "id": "core_16_reopen_partial_early_close_mid_stream",
+        "category": "core",
+        "blocking": true,
+        "passed": false,
+        "reason": "Run 1 (full): expected eof=True, got None"
+      },
+      {
+        "id": "edge_01_bool_vs_int64_non_aliasing",
+        "category": "edge",
+        "blocking": true,
+        "passed": true,
+        "reason": "ok"
+      },
+      {
+        "id": "edge_02_bool_rejected_in_int64_column",
+        "category": "edge",
+        "blocking": true,
+        "passed": false,
+        "reason": "Error code mismatch: expected 'INVALID_VALUE_TYPE', got 'TYPE_MISMATCH'"
+      },
+      {
+        "id": "edge_03_int64_min_max_exact_boundaries",
+        "category": "edge",
+        "blocking": false,
+        "passed": true,
+        "reason": "ok"
+      },
+      {
+        "id": "edge_04_int64_scan_overflow_error",
+        "category": "edge",
+        "blocking": true,
+        "passed": true,
+        "reason": "ok"
+      },
+      {
+        "id": "edge_05_int64_sum_overflow_error",
+        "category": "edge",
+        "blocking": true,
+        "passed": true,
+        "reason": "ok"
+      },
+      {
+        "id": "edge_06_int64_sum_cancellation_no_spurious_overflow",
+        "category": "edge",
+        "blocking": false,
+        "passed": true,
+        "reason": "ok"
+      },
+      {
+        "id": "edge_07_float64_neg_zero_nan_inf_filter_and_groupby",
+        "category": "edge",
+        "blocking": true,
+        "passed": false,
+        "reason": "Output is not strict JSON-serializable: Out of range float values are not JSON compliant"
+      },
+      {
+        "id": "edge_08_decimal_scale_unification_multi_level",
+        "category": "edge",
+        "blocking": false,
+        "passed": true,
+        "reason": "ok"
+      },
+      {
+        "id": "edge_09_decimal_scientific_notation_and_neg_zero",
+        "category": "edge",
+        "blocking": false,
+        "passed": false,
+        "reason": "Row multiset mismatch:\n  expected=[['100'], ['0.000001'], ['0'], ['1000']]\n  actual=[['100'], ['0.000001'], ['0'], ['1000.0']]"
+      },
+      {
+        "id": "edge_10_empty_left_right_and_both_set_ops",
+        "category": "edge",
+        "blocking": false,
+        "passed": false,
+        "reason": "Run 0 (full): expected eof=True, got None"
+      },
+      {
+        "id": "edge_11_groupby_empty_input_global_scalar",
+        "category": "edge",
+        "blocking": false,
+        "passed": true,
+        "reason": "ok"
+      },
+      {
+        "id": "edge_12_groupby_empty_input_keyed",
+        "category": "edge",
+        "blocking": false,
+        "passed": true,
+        "reason": "ok"
+      },
+      {
+        "id": "edge_13_all_null_unknown_columns_set_and_groupby",
+        "category": "edge",
+        "blocking": false,
+        "passed": true,
+        "reason": "ok"
+      },
+      {
+        "id": "edge_14_arity_mismatch_type_alignment_error",
+        "category": "edge",
+        "blocking": true,
+        "passed": true,
+        "reason": "ok"
+      },
+      {
+        "id": "edge_15_invalid_sum_on_bool_or_varchar",
+        "category": "edge",
+        "blocking": true,
+        "passed": true,
+        "reason": "ok"
+      },
+      {
+        "id": "edge_16_filter_incompatible_types_eager_on_empty_table",
+        "category": "edge",
+        "blocking": true,
+        "passed": true,
+        "reason": "ok"
+      },
+      {
+        "id": "edge_17_cross_batch_empty_intermediate_filtered_batches",
+        "category": "edge",
+        "blocking": false,
+        "passed": true,
+        "reason": "ok"
+      },
+      {
+        "id": "edge_18_reopen_intersect_all_partial_mid_stream",
+        "category": "edge",
+        "blocking": true,
+        "passed": false,
+        "reason": "Run 1 (full): expected eof=True, got None"
+      },
+      {
+        "id": "edge_19_reopen_distinct_partial_with_overlapping_dataset",
+        "category": "edge",
+        "blocking": true,
+        "passed": false,
+        "reason": "Run 1 (full): expected eof=True, got None"
+      },
+      {
+        "id": "edge_20_prime_batch_size_no_tail_drop_and_eof_idempotent",
+        "category": "edge",
+        "blocking": false,
+        "passed": false,
+        "reason": "Run 0 (full): expected eof=True, got None"
+      },
+      {
+        "id": "legacy_01_basic_scan_single_batch",
+        "category": "legacy",
+        "blocking": false,
+        "passed": true,
+        "reason": "ok"
+      },
+      {
+        "id": "legacy_02_scan_multi_batch_chunking",
+        "category": "legacy",
+        "blocking": false,
+        "passed": true,
+        "reason": "ok"
+      },
+      {
+        "id": "legacy_03_project_reorder_and_alias",
+        "category": "legacy",
+        "blocking": false,
+        "passed": true,
+        "reason": "ok"
+      },
+      {
+        "id": "legacy_04_filter_compound_non_null",
+        "category": "legacy",
+        "blocking": false,
+        "passed": true,
+        "reason": "ok"
+      },
+      {
+        "id": "legacy_05_distinct_homogeneous_basic",
+        "category": "legacy",
+        "blocking": false,
+        "passed": true,
+        "reason": "ok"
+      },
+      {
+        "id": "legacy_06_union_all_homogeneous_basic",
+        "category": "legacy",
+        "blocking": false,
+        "passed": true,
+        "reason": "ok"
+      },
+      {
+        "id": "legacy_07_filter_int64_vs_decimal_literal",
+        "category": "legacy",
+        "blocking": false,
+        "passed": true,
+        "reason": "ok"
+      },
+      {
+        "id": "legacy_08_end_to_end_analytics_pipeline",
+        "category": "legacy",
+        "blocking": false,
+        "passed": false,
+        "reason": "Run 1 (full): expected eof=True, got None"
+      }
+    ]
+  }
+}

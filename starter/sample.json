@@ -1,0 +1,34 @@
+{
+  "tables": {
+    "orders": {
+      "schema": [
+        {"name": "order_id", "type": "INT64"},
+        {"name": "region", "type": "VARCHAR"},
+        {"name": "amount", "type": "INT64"}
+      ],
+      "rows": [
+        [101, "west", 50],
+        [102, "east", 120],
+        [103, "west", 75],
+        [104, "north", 20]
+      ]
+    }
+  },
+  "plan": {
+    "op": "Project",
+    "columns": ["order_id", "region"],
+    "input": {
+      "op": "Filter",
+      "predicate": {
+        "op": ">=",
+        "left": {"col": "amount"},
+        "right": {"lit": 50, "type": "INT64"}
+      },
+      "input": {
+        "op": "Scan",
+        "table": "orders"
+      }
+    }
+  },
+  "batch_size": 2
+}

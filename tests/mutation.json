@@ -1,0 +1,14 @@
+{
+  "id": "mutant_partial_reopen_skip_reset",
+  "description": "Subtle lifecycle regression: Operator.reopen() only closes and resets internal state when self._exhausted is True, leaving stale hash tables, counters, and cursors intact when reopened mid-stream after partial batch consumption.",
+  "target_file": "engine.py",
+  "search": "    def reopen(self, ctx: Optional[ExecutionContext] = None) -> None:\n        target = ctx if ctx is not None else self._ctx\n        if target is None:\n            raise InvalidPlanError(\"REOPEN_WITHOUT_CONTEXT\", \"Cannot reopen operator without ExecutionContext\")\n        self.close()\n        self.open(target)",
+  "replace": "    def reopen(self, ctx: Optional[ExecutionContext] = None) -> None:\n        target = ctx if ctx is not None else self._ctx\n        if target is None:\n            raise InvalidPlanError(\"REOPEN_WITHOUT_CONTEXT\", \"Cannot reopen operator without ExecutionContext\")\n        if self._exhausted:\n            self.close()\n            self.open(target)",
+  "expected_caught_by": [
+    "core_16_reopen_partial_early_close_mid_stream",
+    "edge_18_reopen_intersect_all_partial_mid_stream",
+    "edge_19_reopen_distinct_partial_with_overlapping_dataset",
+    "edge_20_prime_batch_size_no_tail_drop_and_eof_idempotent",
+    "legacy_08_end_to_end_analytics_pipeline"
+  ]
+}
